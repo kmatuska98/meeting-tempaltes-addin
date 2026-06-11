@@ -24,7 +24,7 @@ function generateTemplate(meetingType) {
   var title = document.getElementById("meeting-title").value.trim();
 
   // Subject line
-  var subject = "[" + capitalize(meetingType) + "]" + (title ? " " + title : " [Meeting Title]");
+  var subject = "[" + capitalize(meetingType) + "]" + (title ? " " + title : " Meeting Title");
   document.getElementById("subject-line").innerText = subject;
 
   // Body
