@@ -6,30 +6,91 @@
 
 body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: #f5f5f5;
+  background: #f0f4f8;
   color: #1a1a1a;
   font-size: 14px;
+  padding: 24px 16px 48px;
 }
 
 #app {
+  max-width: 680px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  padding: 20px 16px;
   gap: 20px;
 }
 
+/* ─── Header ─────────────────────────────────────────────── */
+
+.header {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
 .header h1 {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 700;
   color: #0f4c81;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .header .subtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: #666;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.5;
 }
+
+/* ─── Cards ──────────────────────────────────────────────── */
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f4c81;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+
+/* ─── Attendee Fields ────────────────────────────────────── */
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 5px;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1a1a1a;
+  transition: border-color 0.15s;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #0f4c81;
+}
+
+/* ─── Meeting Type Buttons ───────────────────────────────── */
 
 .meeting-grid {
   display: grid;
@@ -39,37 +100,32 @@ body {
 
 .meeting-btn {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  align-items: center;
+  gap: 10px;
   padding: 12px 14px;
-  background: #ffffff;
+  background: #f8fafc;
   border: 1.5px solid #e0e0e0;
   border-radius: 8px;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
+  width: 100%;
 }
 
 .meeting-btn:hover {
   border-color: #0f4c81;
   background: #f0f6ff;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(15, 76, 129, 0.12);
 }
 
-.meeting-btn:active {
-  transform: translateY(0);
-}
-
-.meeting-btn.loading {
-  opacity: 0.6;
-  pointer-events: none;
+.meeting-btn.active {
+  border-color: #0f4c81;
+  background: #e8f0fb;
+  box-shadow: 0 0 0 3px rgba(15,76,129,0.12);
 }
 
 .btn-icon {
-  font-size: 18px;
-  margin-bottom: 4px;
+  font-size: 20px;
+  flex-shrink: 0;
 }
 
 .btn-label {
@@ -85,40 +141,110 @@ body {
   color: #555;
 }
 
-.status {
-  padding: 10px 14px;
+/* ─── Output ─────────────────────────────────────────────── */
+
+.output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.output-header .card-title {
+  margin-bottom: 0;
+}
+
+#copy-btn {
+  padding: 7px 16px;
+  background: #0f4c81;
+  color: #fff;
+  border: none;
   border-radius: 6px;
   font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#copy-btn:hover {
+  background: #0a3560;
+}
+
+.copy-confirm {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #1e7e34;
   font-weight: 500;
 }
 
-.status.hidden {
+.copy-confirm.hidden {
   display: none;
 }
 
-.status.success {
-  background: #e6f4ea;
-  color: #1e7e34;
-  border: 1px solid #a8d5b0;
+/* ─── Template output styles ─────────────────────────────── */
+
+.t-section {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f4c81;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 4px 0;
 }
 
-.status.error {
-  background: #fdecea;
-  color: #c0392b;
-  border: 1px solid #f5b7b1;
+.t-row {
+  font-size: 13px;
+  color: #1a1a1a;
+  margin: 0 0 6px 0;
 }
 
-.checklist {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.t-italic {
+  font-size: 13px;
+  color: #666;
+  font-style: italic;
+  margin: 0 0 6px 0;
 }
+
+.t-item {
+  font-size: 13px;
+  color: #1a1a1a;
+  margin: 0 0 4px 16px;
+}
+
+.t-divider {
+  height: 14px;
+}
+
+.t-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.t-table th {
+  padding: 7px 12px;
+  background: #0f4c81;
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  font-size: 12px;
+}
+
+.t-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  color: #1a1a1a;
+}
+
+/* ─── Checklist ──────────────────────────────────────────── */
 
 .checklist-section {
-  background: #fff;
-  border: 1.5px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.checklist-section:last-child {
+  margin-bottom: 0;
 }
 
 .checklist-title {
@@ -130,38 +256,24 @@ body {
   margin-bottom: 8px;
 }
 
-.checklist ul {
-  padding-left: 16px;
-  margin: 0;
+.checklist-section ul {
+  padding-left: 18px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.checklist li {
-  font-size: 12px;
+.checklist-section li {
+  font-size: 13px;
   color: #333;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .checklist-sub {
   margin-top: 4px;
-  padding-left: 14px;
-  gap: 4px;
+  padding-left: 16px;
 }
 
 .checklist-sub li {
   color: #555;
-}
-
-.footer {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #e0e0e0;
-}
-
-.footer p {
-  font-size: 11px;
-  color: #aaa;
-  text-align: center;
 }
