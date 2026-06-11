@@ -181,6 +181,28 @@ body {
   display: none;
 }
 
+.editable-hint {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+#output[contenteditable="true"] {
+  border: 1.5px dashed #c0d4ee;
+  border-radius: 6px;
+  padding: 14px;
+  min-height: 80px;
+  outline: none;
+  cursor: text;
+  transition: border-color 0.15s;
+}
+
+#output[contenteditable="true"]:focus {
+  border-color: #0f4c81;
+  background: #fafcff;
+}
+
 /* ─── Template output styles ─────────────────────────────── */
 
 .t-section {

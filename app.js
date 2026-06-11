@@ -117,40 +117,50 @@ function getMiddleSection(type) {
   }
 }
 
-// ─── HTML helpers ─────────────────────────────────────────────────────────────
+// ─── HTML helpers (all inline styles so formatting survives Outlook paste) ────
+
+var S = {
+  section: 'style="font-family:Segoe UI,Arial,sans-serif;font-size:11px;font-weight:700;color:#0f4c81;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 4px 0;"',
+  row:     'style="font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#1a1a1a;margin:0 0 6px 0;"',
+  italic:  'style="font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#666666;font-style:italic;margin:0 0 6px 0;"',
+  item:    'style="font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#1a1a1a;margin:0 0 4px 16px;"',
+  divider: 'style="height:14px;line-height:14px;"',
+  th:      'style="padding:7px 12px;background-color:#0f4c81;color:#ffffff;font-family:Segoe UI,Arial,sans-serif;font-size:12px;font-weight:600;text-align:left;border:1px solid #0f4c81;"',
+  td:      'style="padding:7px 12px;border:1px solid #e0e0e0;font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#1a1a1a;"'
+};
 
 function section(label) {
-  return '<p class="t-section">' + label + '</p>';
+  return '<p ' + S.section + '>' + label + '</p>';
 }
 
 function row(label, value) {
-  return '<p class="t-row"><strong>' + label + ':</strong> ' + value + '</p>';
+  return '<p ' + S.row + '><strong>' + label + ':</strong> ' + value + '</p>';
 }
 
 function italic(text) {
-  return '<p class="t-italic">' + text + '</p>';
+  return '<p ' + S.italic + '>' + text + '</p>';
 }
 
 function item(text) {
-  return '<p class="t-item">' + text + '</p>';
+  return '<p ' + S.item + '>' + text + '</p>';
 }
 
 function divider() {
-  return '<div class="t-divider"></div>';
+  return '<p ' + S.divider + '>&nbsp;</p>';
 }
 
 function table(headers, rows) {
   var thead = "<tr>" + headers.map(function (h) {
-    return '<th>' + h + '</th>';
+    return '<th ' + S.th + '>' + h + '</th>';
   }).join("") + "</tr>";
 
   var tbody = rows.map(function (r) {
     return "<tr>" + r.map(function (cell) {
-      return '<td>' + cell + '</td>';
+      return '<td ' + S.td + '>' + cell + '</td>';
     }).join("") + "</tr>";
   }).join("");
 
-  return '<table class="t-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table>';
+  return '<table style="border-collapse:collapse;width:100%;margin-bottom:8px;"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table>';
 }
 
 function capitalize(str) {
