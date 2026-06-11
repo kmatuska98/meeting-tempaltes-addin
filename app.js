@@ -11,21 +11,26 @@ document.querySelectorAll(".meeting-btn").forEach(function (btn) {
   });
 });
 
-// Regenerate if attendees change after a type is selected
-document.getElementById("required").addEventListener("input", function () {
-  if (currentType) generateTemplate(currentType);
-});
-document.getElementById("optional").addEventListener("input", function () {
-  if (currentType) generateTemplate(currentType);
+// Regenerate if any input changes after a type is selected
+["required", "optional", "meeting-title"].forEach(function(id) {
+  document.getElementById(id).addEventListener("input", function () {
+    if (currentType) generateTemplate(currentType);
+  });
 });
 
 function generateTemplate(meetingType) {
   var required = document.getElementById("required").value.trim() || "—";
   var optional = document.getElementById("optional").value.trim() || "None";
+  var title = document.getElementById("meeting-title").value.trim();
 
+  // Subject line
+  var subject = "[" + capitalize(meetingType) + "]" + (title ? " " + title : " [Meeting Title]");
+  document.getElementById("subject-line").innerText = subject;
+
+  // Body
   var html = buildTemplate(meetingType, required, optional);
-
   document.getElementById("output").innerHTML = html;
+
   document.getElementById("output-card").style.display = "block";
   document.getElementById("output-card").scrollIntoView({ behavior: "smooth" });
 }
@@ -197,6 +202,15 @@ function fallbackCopy(text) {
   document.execCommand("copy");
   document.body.removeChild(ta);
   showCopyConfirm();
+}
+
+function copySubject() {
+  var text = document.getElementById("subject-line").innerText;
+  navigator.clipboard.writeText(text).then(function() {
+    var el = document.getElementById("subject-confirm");
+    el.classList.remove("hidden");
+    setTimeout(function () { el.classList.add("hidden"); }, 3000);
+  });
 }
 
 function showCopyConfirm() {

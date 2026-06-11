@@ -16,7 +16,11 @@
 
     <!-- Step 1: Attendees -->
     <div class="card">
-      <h2 class="card-title">Step 1: Attendees</h2>
+      <h2 class="card-title">Step 1: Meeting Details</h2>
+      <div class="field">
+        <label for="meeting-title">Meeting Title</label>
+        <input type="text" id="meeting-title" placeholder="e.g. Q3 Budget Review" />
+      </div>
       <div class="field">
         <label for="required">Required Attendees</label>
         <input type="text" id="required" placeholder="e.g. Jane Smith, John Doe" />
@@ -60,13 +64,24 @@
 
     <!-- Step 3: Output -->
     <div class="card" id="output-card" style="display:none;">
-      <div class="output-header">
-        <h2 class="card-title">Step 3: Copy Your Template</h2>
-        <button id="copy-btn" onclick="copyTemplate()">📋 Copy</button>
+      <h2 class="card-title">Step 3: Your Template</h2>
+
+      <!-- Subject line -->
+      <div class="subject-block">
+        <div class="subject-label">📧 Subject Line</div>
+        <div class="subject-row">
+          <div id="subject-line" contenteditable="true" spellcheck="true" class="subject-value"></div>
+          <button class="copy-small" onclick="copySubject()">📋 Copy</button>
+        </div>
+        <div id="subject-confirm" class="copy-confirm hidden">✓ Subject copied!</div>
       </div>
-      <p class="editable-hint">✏️ Click anywhere in the template below to edit before copying</p>
+
+      <!-- Body -->
+      <div class="subject-label" style="margin-top:16px;">📝 Email Body</div>
+      <p class="editable-hint">✏️ Click anywhere below to edit before copying</p>
       <div id="output" contenteditable="true" spellcheck="true"></div>
-      <div id="copy-confirm" class="copy-confirm hidden">✓ Copied to clipboard!</div>
+      <button id="copy-btn" onclick="copyTemplate()">📋 Copy Body</button>
+      <div id="copy-confirm" class="copy-confirm hidden">✓ Body copied!</div>
     </div>
 
     <!-- Pre-meeting Checklist -->

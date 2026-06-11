@@ -181,6 +181,66 @@ body {
   display: none;
 }
 
+.subject-block {
+  background: #f0f6ff;
+  border: 1.5px solid #c0d4ee;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 4px;
+}
+
+.subject-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f4c81;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.subject-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#subject-line {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-family: "Segoe UI", sans-serif;
+  outline: none;
+  cursor: text;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+#subject-line:focus {
+  background: #fff;
+}
+
+.copy-small {
+  padding: 5px 12px;
+  background: #0f4c81;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.copy-small:hover {
+  background: #0a3560;
+}
+
+#copy-btn {
+  margin-top: 12px;
+}
+
 .editable-hint {
   font-size: 11px;
   color: #999;
