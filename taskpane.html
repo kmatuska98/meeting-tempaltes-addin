@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meeting Templates</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <h1>Meeting Templates</h1>
+      <p class="subtitle">Select a meeting type to auto-populate your invite</p>
+    </div>
+
+    <div class="meeting-grid">
+      <button class="meeting-btn" data-type="inform">
+        <span class="btn-icon">📢</span>
+        <span class="btn-label">Inform: <span class="btn-desc">Share information</span></span>
+      </button>
+      <button class="meeting-btn" data-type="discuss">
+        <span class="btn-icon">💬</span>
+        <span class="btn-label">Discuss: <span class="btn-desc">Explore a topic</span></span>
+      </button>
+      <button class="meeting-btn" data-type="align">
+        <span class="btn-icon">🎯</span>
+        <span class="btn-label">Align: <span class="btn-desc">Reach agreement</span></span>
+      </button>
+      <button class="meeting-btn" data-type="brainstorm">
+        <span class="btn-icon">💡</span>
+        <span class="btn-label">Brainstorm: <span class="btn-desc">Generate ideas</span></span>
+      </button>
+      <button class="meeting-btn" data-type="act">
+        <span class="btn-icon">⚡</span>
+        <span class="btn-label">Act: <span class="btn-desc">Work session</span></span>
+      </button>
+      <button class="meeting-btn" data-type="decide">
+        <span class="btn-icon">✅</span>
+        <span class="btn-label">Decide: <span class="btn-desc">Make a decision</span></span>
+      </button>
+    </div>
+
+    <div id="status" class="status hidden"></div>
+
+    <div class="checklist">
+      <div class="checklist-section">
+        <h3 class="checklist-title">👥 Attendees</h3>
+        <ul>
+          <li>Who needs to attend, including decision makers and other stakeholders?</li>
+          <li>Who does <em>not</em> need to be in the meeting?</li>
+          <li>Have I invited people who can help move this work forward?</li>
+          <li>
+            If any invitee could not attend, is this meeting still worth holding?
+            <ul class="checklist-sub">
+              <li><strong>If yes</strong> — consider whether that person should even be on the invite</li>
+              <li><strong>If no</strong> — cancel the meeting if they can't attend</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="checklist-section">
+        <h3 class="checklist-title">🎯 Objectives &amp; Approach</h3>
+        <ul>
+          <li>Have I made the objectives and approach clear before the meeting?</li>
+          <li>Have I put the meeting type in the subject line and included an agenda in the invitation?</li>
+          <li>Did I include pertinent background information?</li>
+          <li>What is the plan if we do not achieve the objectives in this meeting?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Attendees will be pulled automatically from your invite.</p>
+    </div>
+  </div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
